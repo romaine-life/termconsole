@@ -21,11 +21,11 @@ at-home-tools' `termconsole` package until shared packages got repositories of t
 ## Using it
 
 ```text
-require github.com/romaine-life/termconsole v0.1.0
+require forgejo.romaine.life/romaine-life/termconsole v0.1.0
 ```
 
 ```go
-import "github.com/romaine-life/termconsole"
+import "forgejo.romaine.life/romaine-life/termconsole"
 
 if termconsole.VT(os.Stdout) {
 	width := termconsole.Width(os.Stdout)
