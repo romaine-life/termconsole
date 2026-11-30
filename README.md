@@ -28,8 +28,8 @@ require forgejo.romaine.life/romaine-life/termconsole v0.1.0
 import "forgejo.romaine.life/romaine-life/termconsole"
 
 if termconsole.VT(os.Stdout) {
-	width := termconsole.Width(os.Stdout)
-	...
+    width := termconsole.Width(os.Stdout)
+    ...
 }
 ```
 
