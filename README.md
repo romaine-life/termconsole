@@ -1,0 +1,46 @@
+# termconsole
+
+The console the house's terminal programs draw in: virtual terminal mode, its width, keys and
+the command palette.
+
+- `VT(f)`: whether `f` is a console, turning on its escape sequences if so; `Width(f)` is its
+  width in columns, 80 when it has none.
+- `Open()`: the console for reading keys, leaving the mouse with the terminal so a drag
+  selects text and tmux turns the wheel into arrow keys. An "any key" prompt hears every key a
+  person would press: a key with no name of its own is `OtherKey`.
+- `Console.Palette(title, rows)`: lends the console to the managed fzt
+  (`%ProgramFiles%\at-home\fzt\current\fzt.exe`) for the app's command palette, and returns
+  the action picked.
+- `QuoteProgram(path)`: a program path quoted for a Windows command line.
+
+Windows is the real implementation; elsewhere `Open` refuses and `VT` and `Width` answer plainly, so a program still builds there. It was
+at-home-tools' `termconsole` package until shared packages got repositories of their own
+([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
+[AHT-258](https://openproject.home.romaine.life/wp/AHT-258)).
+
+## Using it
+
+```text
+require github.com/romaine-life/termconsole v0.1.0
+```
+
+```go
+import "github.com/romaine-life/termconsole"
+
+if termconsole.VT(os.Stdout) {
+	width := termconsole.Width(os.Stdout)
+	...
+}
+```
+
+## Testing
+
+`go test ./...`; the console tests are Windows-only.
+
+## Shipping
+
+A library: the `release-module` topic in
+[pipeline-templates](https://forgejo.romaine.life/romaine-life/pipeline-templates)' `fleet.json`
+tags each merge that changes the code, and every fleet repository whose `go.mod` requires it
+gets a take-up. Forgejo pushes it to its public GitHub copy, which `proxy.golang.org` serves to
+builds outside CI.
