@@ -5,27 +5,31 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 )
 
-// Palette temporarily lends the console to the managed fzt program. Native
-// input is polled by the owner, so no blocked reader steals the palette's keys.
-func (c *Console) Palette(title string, rows []string) (selection string, err error) {
-	fzt := filepath.Join(os.Getenv("ProgramFiles"), "at-home", "fzt", "current", "fzt.exe")
-	if _, err = os.Stat(fzt); err != nil {
-		return "", fmt.Errorf("command palette needs the managed fzt installation: %w", err)
+// Palette asks tmux for the app's command palette: a popup over the app's
+// pane, drawn by the fzt-automate tmux keeps running (tmux's display-picker,
+// FZTA-25), so no program starts for it and the console stays the app's. It
+// returns the action picked, or "" when the palette was closed.
+func (c *Console) Palette(title string, rows []string) (string, error) {
+	pane := os.Getenv("TMUX_PANE")
+	if pane == "" {
+		return "", errors.New("the command palette opens through tmux, and this isn't running in tmux")
 	}
-	c.Restore()
-	defer func() { err = errors.Join(err, c.Resume()) }()
-	cmd := exec.Command(fzt, "--layout=reverse", "--border", "--title="+title, "--nth=1", "--accept-nth=2")
+	cmd := exec.Command("tmux", "display-picker", "-t", pane, "-b", "none", "#{@fzt-automate}", "pick",
+		"--layout=reverse", "--border", "--title="+title, "--nth=1", "--accept-nth=2")
 	cmd.Stdin = strings.NewReader(strings.Join(rows, "\n"))
-	cmd.Stderr = os.Stderr
+	var stderr strings.Builder
+	cmd.Stderr = &stderr
 	b, err := cmd.Output()
 	if err != nil {
 		var exit *exec.ExitError
 		if errors.As(err, &exit) && exit.ExitCode() == 130 {
 			return "", nil
+		}
+		if text := strings.TrimSpace(stderr.String()); text != "" {
+			return "", fmt.Errorf("command palette: %s", text)
 		}
 		return "", fmt.Errorf("command palette: %w", err)
 	}

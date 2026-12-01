@@ -8,9 +8,9 @@ the command palette.
 - `Open()`: the console for reading keys, leaving the mouse with the terminal so a drag
   selects text and tmux turns the wheel into arrow keys. An "any key" prompt hears every key a
   person would press: a key with no name of its own is `OtherKey`.
-- `Console.Palette(title, rows)`: lends the console to the managed fzt
-  (`%ProgramFiles%\at-home\fzt\current\fzt.exe`) for the app's command palette, and returns
-  the action picked.
+- `Console.Palette(title, rows)`: the app's command palette, as a tmux popup over its pane
+  drawn by the fzt-automate tmux keeps running (`tmux display-picker`, FZTA-25), so no
+  program starts for it; returns the action picked, or `""` when it was closed.
 - `QuoteProgram(path)`: a program path quoted for a Windows command line.
 
 Windows is the real implementation; elsewhere `Open` refuses and `VT` and `Width` answer plainly, so a program still builds there. It was
