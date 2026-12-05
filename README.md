@@ -1,5 +1,9 @@
 # termconsole
 
+> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> `forgejo.romaine.life/ordos/termconsole`; what they need comes second.
+
 The console the house's terminal programs draw in: virtual terminal mode, its width, keys and
 the command palette.
 
@@ -21,11 +25,11 @@ at-home-tools' `termconsole` package until shared packages got repositories of t
 ## Using it
 
 ```text
-require forgejo.romaine.life/romaine-life/termconsole v0.1.0
+require forgejo.romaine.life/ordos/termconsole v0.1.0
 ```
 
 ```go
-import "forgejo.romaine.life/romaine-life/termconsole"
+import "forgejo.romaine.life/ordos/termconsole"
 
 if termconsole.VT(os.Stdout) {
     width := termconsole.Width(os.Stdout)
