@@ -48,3 +48,17 @@ A library: the `release-module` topic in
 tags each merge that changes the code, and every fleet repository whose `go.mod` requires it
 gets a take-up. Forgejo pushes it to its public GitHub copy, which `proxy.golang.org` serves to
 builds outside CI.
+
+## Rust
+
+`rust/` is the same package as a Rust crate (ATT-138, part of the Go-to-Rust conversion,
+ATT-52): `Console` (`open`, `resume`, `restore`, `size`, `keys`, `palette`), `vt`,
+`width`, `quote_program`, `key_name` and `OTHER_KEY`. Take it by tag:
+`termconsole = { git = "https://forgejo.romaine.life/ordos/termconsole", tag = "..." }`.
+The Go stays beside it while Go programs (feed, home-sync) import it, and goes with the
+last of them.
+
+`cargo test` compares the crate with the Go: `compare/cases.jsonl` holds the Go's
+`keyName` for every virtual-key code against a spread of characters and control-key states,
+and its `QuoteProgram` (syscall.EscapeArg) for odd paths, recorded on Windows by
+`TERMCONSOLE_RECORD=1 go test -run TestRecordCompare .`.
