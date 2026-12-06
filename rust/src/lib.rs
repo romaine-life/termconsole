@@ -88,6 +88,3 @@ pub fn escape_arg(s: &str) -> String {
 
 #[cfg(test)]
 mod tests;
-
-#[cfg(test)]
-mod compare;

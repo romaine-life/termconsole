@@ -57,8 +57,3 @@ ATT-52): `Console` (`open`, `resume`, `restore`, `size`, `keys`, `palette`), `vt
 `termconsole = { git = "https://forgejo.romaine.life/ix/termconsole", tag = "..." }`.
 The Go stays beside it while Go programs (feed, home-sync) import it, and goes with the
 last of them.
-
-`cargo test` compares the crate with the Go: `compare/cases.jsonl` holds the Go's
-`keyName` for every virtual-key code against a spread of characters and control-key states,
-and its `QuoteProgram` (syscall.EscapeArg) for odd paths, recorded on Windows by
-`TERMCONSOLE_RECORD=1 go test -run TestRecordCompare .`.
