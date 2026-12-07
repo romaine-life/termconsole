@@ -11,7 +11,7 @@ impl Console {
     /// it and the console stays the app's. It returns the action picked, or "" when the palette
     /// was closed.
     ///
-    /// The world's command line is started by the role call (this build's ordos.exe with the
+    /// The world's command line is started by the role call (this build's ix.exe with the
     /// noun first), never a `tmux` found on PATH by its name (ORD-95), on the pane the world
     /// gave this program (`ORDOS_PANE`).
     pub fn palette(&self, title: &str, rows: &[String]) -> Result<String, Error> {
