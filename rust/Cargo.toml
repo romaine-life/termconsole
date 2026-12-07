@@ -1,11 +1,15 @@
 [package]
 name = "termconsole"
-version = "0.1.9"
+version = "0.1.10"
 edition = "2024"
 description = "The console the house's terminal programs draw in: the Go package termconsole in Rust (ATT-138, ATT-52)"
 license = "MIT"
 repository = "https://forgejo.romaine.life/ix/termconsole"
 publish = false
+
+[dependencies]
+# The world's role call: the palette starts the world's command line through it (palette.rs).
+at-language = { git = "https://forgejo.romaine.life/ix/language" }
 
 [target.'cfg(windows)'.dependencies]
 # The console's modes, size and input records, as the Go reads them through x/sys/windows.
