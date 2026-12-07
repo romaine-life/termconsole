@@ -1,4 +1,4 @@
-module forgejo.romaine.life/ordos/termconsole
+module forgejo.romaine.life/ix/termconsole
 
 go 1.26.1
 

@@ -1,8 +1,8 @@
 # termconsole
 
-> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> A library of [ordos](https://forgejo.romaine.life/ix/ix): ordos is its first consumer,
 > and what ordos needs decides a change here. Repositories outside ordos use it too, from
-> `forgejo.romaine.life/ordos/termconsole`; what they need comes second.
+> `forgejo.romaine.life/ix/termconsole`; what they need comes second.
 
 The console the house's terminal programs draw in: virtual terminal mode, its width, keys and
 the command palette.
@@ -25,11 +25,11 @@ at-home-tools' `termconsole` package until shared packages got repositories of t
 ## Using it
 
 ```text
-require forgejo.romaine.life/ordos/termconsole v0.1.0
+require forgejo.romaine.life/ix/termconsole v0.1.0
 ```
 
 ```go
-import "forgejo.romaine.life/ordos/termconsole"
+import "forgejo.romaine.life/ix/termconsole"
 
 if termconsole.VT(os.Stdout) {
     width := termconsole.Width(os.Stdout)
@@ -54,7 +54,7 @@ builds outside CI.
 `rust/` is the same package as a Rust crate (ATT-138, part of the Go-to-Rust conversion,
 ATT-52): `Console` (`open`, `resume`, `restore`, `size`, `keys`, `palette`), `vt`,
 `width`, `quote_program`, `key_name` and `OTHER_KEY`. Take it by tag:
-`termconsole = { git = "https://forgejo.romaine.life/ordos/termconsole", tag = "..." }`.
+`termconsole = { git = "https://forgejo.romaine.life/ix/termconsole", tag = "..." }`.
 The Go stays beside it while Go programs (feed, home-sync) import it, and goes with the
 last of them.
 

@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "The console the house's terminal programs draw in: the Go package termconsole in Rust (ATT-138, ATT-52)"
 license = "MIT"
-repository = "https://forgejo.romaine.life/ordos/termconsole"
+repository = "https://forgejo.romaine.life/ix/termconsole"
 publish = false
 
 [target.'cfg(windows)'.dependencies]
