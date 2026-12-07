@@ -2,7 +2,7 @@
 name = "termconsole"
 version = "0.1.10"
 edition = "2024"
-description = "The console the house's terminal programs draw in: the Go package termconsole in Rust (ATT-138, ATT-52)"
+description = "The console the house's terminal programs draw in: virtual terminal mode, its width, keys and the command palette"
 license = "MIT"
 repository = "https://forgejo.romaine.life/ix/termconsole"
 publish = false

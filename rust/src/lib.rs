@@ -1,6 +1,6 @@
 //! The console the house's terminal programs draw in: virtual terminal mode, its width,
-//! keys and the palette. The Go package termconsole in Rust (ATT-138, part of ATT-52); the
-//! Go stays beside it in this repository while Go programs (feed, home-sync) import it.
+//! keys and the palette. Converted from the Go package termconsole (ATT-138, part of ATT-52),
+//! whose Go went with ORD-124 once nothing imported it.
 //!
 //! On Windows it is the real console; elsewhere [`Console::open`] refuses, [`vt`] says
 //! whether a stream is a character device and [`width`] is 80, as the Go's
