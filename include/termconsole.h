@@ -22,8 +22,8 @@ enum termconsole_stream : uint8_t {
 
 // The console a dashboard draws in, with the modes it found to put back.
 struct termconsole_console {
-    intptr_t input;  // the standard input's handle
-    intptr_t output; // the standard output's handle
+    void *input;  // the standard input's handle (a HANDLE on Windows)
+    void *output; // the standard output's handle
     uint32_t old_in;
     uint32_t old_out;
 };

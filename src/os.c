@@ -23,14 +23,14 @@ static void termconsole_os_error(struct error *err, const char *what) {
     error_set(err, "%s%s%.*s (os error %lu)", what, what[0] != '\0' ? ": " : "", m, utf8, (unsigned long)code);
 }
 
-static HANDLE termconsole_handle(intptr_t h) {
-    return (HANDLE)h;
+static HANDLE termconsole_handle(void *h) {
+    return h;
 }
 
 STATUS enum status termconsole_open(struct termconsole_console *c, struct error *err) {
     *c = (struct termconsole_console){
-        .input = (intptr_t)GetStdHandle(STD_INPUT_HANDLE),
-        .output = (intptr_t)GetStdHandle(STD_OUTPUT_HANDLE),
+        .input = GetStdHandle(STD_INPUT_HANDLE),
+        .output = GetStdHandle(STD_OUTPUT_HANDLE),
     };
     DWORD mode = 0;
     if (GetConsoleMode(termconsole_handle(c->input), &mode) == 0) {
