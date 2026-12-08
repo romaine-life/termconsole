@@ -49,11 +49,40 @@ tags each merge that changes the code, and every fleet repository whose `go.mod`
 gets a take-up. Forgejo pushes it to its public GitHub copy, which `proxy.golang.org` serves to
 builds outside CI.
 
-## Rust
+## C
 
-`rust/` is the same package as a Rust crate (ATT-138, part of the Go-to-Rust conversion,
-ATT-52): `Console` (`open`, `resume`, `restore`, `size`, `keys`, `palette`), `vt`,
-`width`, `quote_program`, `key_name` and `OTHER_KEY`. Take it by tag:
-`termconsole = { git = "https://forgejo.romaine.life/ix/termconsole", tag = "..." }`.
-The Go stays beside it while Go programs (feed, home-sync) import it, and goes with the
-last of them.
+`include/termconsole.h` is the package in C, a component of the ix world (ORD-167, ORD-219). It
+replaced the Rust crate (ATT-138), which is in this repository's history up to `531e330`. A world
+component builds it in through Ammon, beside ix/base, ix/language and ix/platform:
+
+```c
+#include "termconsole.h"
+
+struct termconsole_console c;
+struct error err;
+if (termconsole_open(&c, &err) != status_ok) { /* off Windows, or no console */ }
+struct termconsole_keys keys;
+if (termconsole_keys(&c, &keys, &err) == status_ok) { /* keys.items[0 .. keys.len) */ }
+termconsole_restore(&c);
+```
+
+- `termconsole_open`, `termconsole_resume`, `termconsole_restore`, `termconsole_size` and
+  `termconsole_keys`: the console, as the Rust's `Console`. Its calls into the OS are in
+  `src/os.c`, termconsole's one OS file (kb `c-world-platforms`).
+- `termconsole_vt` and `termconsole_width` take the stream (`termconsole_stdout` or
+  `termconsole_stderr`); `termconsole_key_name`, `termconsole_escape_arg` and
+  `termconsole_quote_program` are the Rust's `key_name`, `escape_arg` and `quote_program`.
+- `termconsole_palette(console, title, rows, count, picked, err)`: rows are `label\taction` as
+  before, and the action picked is appended to `picked` (nothing when it was closed). It no longer
+  reads `ORDOS_PANE` or runs `picker open` and reads what it prints. It sends a typed
+  `PickerOpen` to the world the calling process is in, on the caller's own pane, with each row's
+  place as its id, and maps the id the world answers back to the row's action (kb
+  `c-world-strangers-enforced`; music-core's palette did the same in Rust). Outside a world's pane
+  it fails as the Rust did.
+
+Its tests (`test/termconsole_test.c`) are the Rust's key-name and quoting tests, case for case,
+and the palette's rows and answers. Ammon builds and runs them; the C suite runs them on Windows
+and Linux under the sanitizers.
+
+The Go stays beside it while Go programs (feed, home-sync) import it, and goes with the last of
+them.
