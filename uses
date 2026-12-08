@@ -1,0 +1,9 @@
+# What termconsole's C uses (pipeline-templates suites/c/uses.mjs): world components as <owner/repo>.
+ix/base
+# The palette's PickerOpen request, to the world the calling process is in.
+ix/language
+# The calling process's facts and the world it is in, for the palette.
+ix/platform
+# platform's core.h names logline's levels in its log calls, so termconsole reads logline's header
+# through it.
+ix/logline
