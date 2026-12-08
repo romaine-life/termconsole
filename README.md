@@ -72,7 +72,7 @@ termconsole_restore(&c);
 - `termconsole_vt` and `termconsole_width` take the stream (`termconsole_stdout` or
   `termconsole_stderr`); `termconsole_key_name`, `termconsole_escape_arg` and
   `termconsole_quote_program` are the Rust's `key_name`, `escape_arg` and `quote_program`.
-- `termconsole_palette(console, title, rows, count, picked, err)`: rows are `label	action` as
+- `termconsole_palette(console, title, rows, count, picked, err)`: rows are `label\taction` as
   before, and the action picked is appended to `picked` (nothing when it was closed). It no longer
   reads `ORDOS_PANE` or runs `picker open` and reads what it prints. It sends a typed
   `PickerOpen` to the world the calling process is in, on the caller's own pane, with each row's
